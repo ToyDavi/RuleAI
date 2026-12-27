@@ -1,15 +1,9 @@
-from flask import Flask, request, jsonify
-from flask_cors import CORS
 import random
 import os
 import re
- 
-porta = int(os.environ.get("PORT", 5000))
-app = Flask(__name__)
-CORS(app)  # libera acesso de qualquer origem (ajuste com origins=[...] se quiser restringir)
- 
+
 NOME_DA_IA = "RuleAI"
- 
+
 # Palavras banidas checadas por PALAVRA INTEIRA (evita falso positivo tipo "cu" em "cultura")
 PALAVRAS_PROIBIDAS = ["cu", "xoxota", "xereca", "roubar", "bunda"]
 PALAVRAS_GRANDES = ["merda", "porra", "pourra", "caralho", "porrada", "pola"]
@@ -28,7 +22,7 @@ def contem_palavra_grande(frase):
             return True
     return False
  
- 
+
 def GerarTotal(frase, emocao):
     frasesFeliz = ["Claro! Vamos nessa.", "Mandou bem! Bora lá.", "Opa! Bora nessa?"]
     frasesRaiva = ["Certo.", "Entendi.", "Entendido."]
@@ -72,32 +66,72 @@ def GerarFraseInicial(emocao, nomeDaIA):
         "Sem problema, sem demora. O que manda?",
         "Certo. Já vamos nessa. O que você quer resolver?"
     ]
- 
+    # hugo farma aura na escola
+    
     if emocao == "feliz":
         return random.choice(frasesFeliz).replace("(NOME)", nomeDaIA)
     elif emocao == "raiva":
         return random.choice(frasesRAIVA).replace("(NOME)", nomeDaIA)
     else:
         return f"Olá, eu sou a {nomeDaIA}. Em que posso te ajudar hoje?"
- 
- 
 def GerarFrasePalavrao():
     frasesGulosas = [
         "(Vamos maneirar no palavrão, ok?)",
         "(Segura a onda aí no palavrão!)",
-        "(Seus parentes não iriam gostar de ver você falando tanto palavrão, iam?)",
+        "(Seus pais não iriam gostar de ver você falando tanto palavrão, iam?)",
         "(Não fale palavrinhas feias!)",
         "(Falar palavrão é errado.)",
         "(Como você consegue falar 10 palavrões a cada 9 palavras?)"
     ]
     return random.choice(frasesGulosas)
  
- 
+
+def GerarFraseAssistindo(tipo):
+    frasesAssistindo = [
+        "O que você está assistindo?",
+        "O que você está assistindo agora?",
+        "O que você está assistindo nesse momento?",
+        "O que você está vendo?",
+        "Está gostando da série/filme?"
+    ]
+
+    frasesAssistiu = [
+        "O que você assistiu?",
+        "O que você assistiu recentemente?",
+        "O que você viu?",
+        "Gostou do que assistiu?",
+        "O que achou do que assistiu?"
+    ]
+
+    frasesAssistir = [
+        "O que você quer assistir?",
+        "O que você pretende assistir?",
+        "O que você vai assistir?",
+        "O que você planeja assistir?",
+        "O que você vai ver?",
+        "Qual série/filme você vai assistir?"
+    ]
+
+
+    if tipo == "assistindo":
+        return random.choice(frasesAssistindo)
+    elif tipo == "assistiu":
+        return random.choice(frasesAssistiu)
+    elif tipo == "assistir":
+        return random.choice(frasesAssistir)
+
 def GerarFrase(prompt):
     frase = prompt.lower()
     for caractere in ["!", "?", ".", ",", ";", ":", "[", "]", "{", "}", "%", "$"]:
         frase = frase.replace(caractere, "")
- 
+
+
+    # Substituição de abreviações por palavras completas.
+    frase = frase.replace(" vc ", " você ")
+    frase = frase.replace(" nn ", " não ")
+    frase = frase.replace(" ss ", " sim ")
+
+    print(prompt + " ---> " + frase)
     # Checagem de conteúdo proibido ANTES de qualquer outra lógica -> retorno imediato
     if contem_palavra_proibida(frase):
         return "Sou apenas uma Inteligência Artificial baseada em regras e não posso ajudar com isso."
@@ -131,13 +165,23 @@ def GerarFrase(prompt):
         "oxe", "vixe", "eita", "égua doido",
         "bom dia pessoal", "boa tarde galera", "boa noite pessoal",
         "quanto tempo", "há quanto tempo", "sumido", "sumida",
-        "voltei", "cheguei"
+        "voltei", "cheguei", "qual foi", "dboa?", "mn", "quinto", "quartou", "terçou", "segundou", "domingou", "sabadou",
+
     ]
- 
+
+    saudacoesRaiva = [
+        "vai logo", "você demora muito", "você é chato", "você não farma aura", "vai logo"
+        "seu otário bobão!", "você é feio", "você é burro", "você é lento", "que demora"
+        "você é parecido com o davi pcd", "você é chata", "você demora", "você é lenta", "você é feia", "você é burra", "não é isso que eu falei", "você não tá entendendo", "você não está entendendo"
+
+    ]
+
+    conflito = False
+
     if any(palavra in frase for palavra in saudacoes):
         lista.append("alegre")
  
-    if "vai logo" in frase or "chato" in frase or "lento" in frase or "pressa" in frase:
+    if any(palavra in frase for palavra in saudacoesRaiva):
         lista.append("raiva")
  
     if "rpg" in frase:
@@ -151,7 +195,33 @@ def GerarFrase(prompt):
  
     if "criar" in frase or "crie" in frase or "cria" in frase:
         lista.append("criar")
- 
+
+    if "assistir" in frase:
+        lista.append("assistir")
+        conflito = True
+
+    if "assisti" in frase:
+        if not conflito:
+            lista.append("assistiu")
+            conflito = True
+
+    if "assistindo" in frase:
+        if not conflito:
+            lista.append("assistindo")
+            conflito = True
+
+    if "comi" in frase:
+        lista.append("comi")
+
+    if "comendo" in frase:
+        lista.append("comendo")
+    
+    if "comer" in frase:
+        lista.append("comer")
+
+    print(lista)
+
+
     gerado = ""
     noPrompt = []
     if "criar" in lista:
@@ -175,7 +245,20 @@ def GerarFrase(prompt):
             gerado = gerado + "/aventura"
         else:
             gerado = gerado + " de aventura"
- 
+
+    if "assistir" in lista:
+        noPrompt.append("assistir")
+        gerado = gerado + GerarFraseAssistindo("assistir")
+
+    if "assistiu" in lista:
+        noPrompt.append("assistiu")
+        gerado = gerado + GerarFraseAssistindo("assistiu")
+
+    if "assistindo" in lista:
+        noPrompt.append("assistindo")
+        gerado = gerado + GerarFraseAssistindo("assistindo")
+
+    
     fraseComEmocao = ""
     jaTemEmocao = False
  
@@ -201,23 +284,41 @@ def GerarFrase(prompt):
         fraseComEmocao = GerarFraseInicial("raiva", NOME_DA_IA)
  
     return fraseComEmocao + (" " + complemento if complemento else "")
- 
- 
-@app.route("/gerar", methods=["POST"])
-def gerar():
-    try:
-        data = request.get_json(silent=True) or {}
-        prompt = data.get("prompt", "")
- 
-        if not isinstance(prompt, str) or prompt.strip() == "":
-            return jsonify({"erro": "prompt vazio"}), 400
- 
-        resposta = GerarFrase(prompt)
-        return jsonify({"resposta": resposta})
-    except Exception as e:
-        return jsonify({"erro": "erro interno", "detalhes": str(e)}), 500
- 
- 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=porta)
- 
+
+
+print("Iniciando BetterVoc... (RA V3.0)")
+
+print(">>> Eaí! Eu sou a RuleAI versão 3.0, sua nova IA baseada em regras. Em que posso te ajudar?")
+
+
+
+# ==========================================
+# RULEAI VERCEL API
+# ==========================================
+
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+@app.route("/ai/v1/responder", methods=["POST"])
+def responder():
+
+    dados = request.get_json(silent=True)
+
+    if not dados or "prompt" not in dados:
+        return jsonify({
+            "erro": "Campo prompt obrigatório"
+        }), 400
+
+    prompt = dados["prompt"]
+
+    if not isinstance(prompt, str):
+        return jsonify({
+            "erro": "O prompt precisa ser um texto"
+        }), 400
+
+    resposta = GerarFrase(prompt)
+
+    return jsonify({
+        "resposta": resposta
+    })
