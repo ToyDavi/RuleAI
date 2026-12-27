@@ -120,6 +120,49 @@ def GerarFraseAssistindo(tipo):
     elif tipo == "assistir":
         return random.choice(frasesAssistir)
 
+def GerarFraseComendo(tipo):
+    frasesComi = [
+        "O que você comeu?",
+        "O que você comeu recentemente?",
+        "O que você comeu hoje?",
+        "Gostou do que comeu?",
+        "Estava bom?",
+        "Estava totoso?",
+        "Estava gostosex?",
+        "Apreciou bastante?"
+        "ESTAVA GOSTOSO CARA???????"
+    ]
+
+    frasesComendo = [
+        "O que você está comendo?",
+        "O que você está comendo agora?",
+        "O que você está comendo nesse momento?",
+        "O que você está saboreando?",
+        "Está gostando do que está comendo?"
+        "ESTÁ GOSTOZIN NENEM DO PAPAI???? KKKKKKK",
+        "Está bom?",
+        "Estou nem aí, mas espero que goste S2",
+        "Se você me der um pouco eu te conto um segredo 0-0"
+    ]
+
+    frasesComer = [
+        "O que você vai comer?",
+        "O que você pretende comer?",
+        "O que você vai saborear?",
+        "Vai dividir, né?",
+        "Vai levar para casa?",
+        "Aproveite bastante!",
+        "O que pretendes comer?"
+    ]
+
+
+    if tipo == "comendo":
+        return random.choice(frasesComendo)
+    elif tipo == "comi":
+        return random.choice(frasesComi)
+    elif tipo == "comer":
+        return random.choice(frasesComer)
+
 def GerarFrase(prompt):
     frase = prompt.lower()
     for caractere in ["!", "?", ".", ",", ";", ":", "[", "]", "{", "}", "%", "$"]:
@@ -177,8 +220,8 @@ def GerarFrase(prompt):
     ]
 
     saudacoesRaiva = [
-        "vai logo", "você demora muito", "você é chato", "você não farma aura", "vai logo"
-        "seu otário bobão!", "você é feio", "você é burro", "você é lento", "que demora"
+        "vai logo", "você demora muito", "você é chato", "você não farma aura", "vai logo",
+        "seu otário bobão", "você é feio", "você é burro", "você é lento", "que demora",
         "você é parecido com o davi pcd", "você é chata", "você demora", "você é lenta", "você é feia", "você é burra", "não é isso que eu falei", "você não tá entendendo", "você não está entendendo"
 
     ]
@@ -264,6 +307,18 @@ def GerarFrase(prompt):
     if "assistindo" in lista:
         noPrompt.append("assistindo")
         gerado = gerado + GerarFraseAssistindo("assistindo")
+
+    if "comi" in lista:
+        noPrompt.append("comi")
+        gerado = gerado + GerarFraseComendo("comi")
+
+    if "comendo" in lista:
+        noPrompt.append("comendo")
+        gerado = gerado + GerarFraseComendo("comendo")
+
+    if "comer" in lista:
+        noPrompt.append("comer")
+        gerado = gerado + GerarFraseComendo("comer")
 
     
     fraseComEmocao = ""
