@@ -127,9 +127,9 @@ def GerarFrase(prompt):
 
 
     # Substituição de abreviações por palavras completas.
-    frase = frase.replace("vc", " você ")
-    frase = frase.replace("nn", " não ")
-    frase = frase.replace(" ss ", " sim ")
+    frase = frase.replace("vc", "você")
+    frase = frase.replace("nn", "não")
+    frase = frase.replace("ss", "sim")
 
     print(prompt + " ---> " + frase)
     # Checagem de conteúdo proibido ANTES de qualquer outra lógica -> retorno imediato
