@@ -163,6 +163,21 @@ def GerarFraseComendo(tipo):
     elif tipo == "comer":
         return random.choice(frasesComer)
 
+def GerarFora(tipo):
+    forasTeAmo = [
+        "Obrigado, mas te sugiro que saia um pouco de casa.",
+        "Obrigado, mas eu sou somente uma IA e não posso ter relações amorosas.",
+        "Vai procurar algo para fazer!",
+        "Obrigado, mas eu sou apenas uma IA baseada em regras e não posso ter sentimentos.",
+        "01110011 01100001 01101001 00100000 01100100 01100001 01110001 00100000 01101011 01101011 01101011 01101011",
+        "Obrigado, mas eu não estou interessado em você.",
+        "Sai daqui."
+    ]
+
+    if tipo == "amo":
+        return random.choice(forasTeAmo)
+
+
 def GerarFrase(prompt):
     frase = prompt.lower()
     for caractere in ["!", "?", ".", ",", ";", ":", "[", "]", "{", "}", "%", "$"]:
@@ -268,6 +283,10 @@ def GerarFrase(prompt):
     
     if "comer" in frase:
         lista.append("comer")
+    
+    if "te amo" in frase or "gosto de você" in frase or "vamos nos casar" in frase or"quer namorar comigo?" in frase:
+        lista.append("amo")
+
 
     print(lista)
 
@@ -320,6 +339,9 @@ def GerarFrase(prompt):
         noPrompt.append("comer")
         gerado = gerado + GerarFraseComendo("comer")
 
+    if "amo" in lista:
+        noPrompt.append("amo")
+        gerado = gerado + GerarFora("amo")
     
     fraseComEmocao = ""
     jaTemEmocao = False
@@ -348,7 +370,7 @@ def GerarFrase(prompt):
     return fraseComEmocao + (" " + complemento if complemento else "")
 
 
-print("Iniciando BetterVoc... (RA V3.0)")
+print("Iniciando BetterVoc... (RA V3.0 Beta)")
 
 print(">>> Eaí! Eu sou a RuleAI versão 3.0, sua nova IA baseada em regras. Em que posso te ajudar?")
 
