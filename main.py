@@ -297,8 +297,15 @@ print(">>> Eaí! Eu sou a RuleAI versão 3.0, sua nova IA baseada em regras. Em 
 # ==========================================
 
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 
 app = Flask(__name__)
+
+CORS(app, resources={
+    r"/gerar": {
+        "origins": "*"
+    }
+})
 
 @app.route("/gerar", methods=["POST"])
 def responder():
