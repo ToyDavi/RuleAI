@@ -300,7 +300,7 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-@app.route("/ai/v1/responder", methods=["POST"])
+@app.route("/gerar", methods=["POST"])
 def responder():
 
     dados = request.get_json(silent=True)
