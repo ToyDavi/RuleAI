@@ -128,10 +128,15 @@ def GerarFrase(prompt):
 
     if frase.strip() == "/versao":
         return "RuleAI BetterVoc 3.0 Beta"
+
+    
     # Substituição de abreviações por palavras completas.
-    frase = frase.replace("vc", "você")
-    frase = frase.replace("nn", "não")
-    frase = frase.replace("ss", "sim")
+    frase = re.sub(r"\bvc\b", "você", frase)
+    frase = re.sub(r"\bnn\b", "não", frase)
+    frase = re.sub(r"\bss\b", "sim", frase)
+
+# Remove espaços duplicados e espaços nas extremidades
+    frase = " ".join(frase.split())
 
     print(prompt + " ---> " + frase)
     # Checagem de conteúdo proibido ANTES de qualquer outra lógica -> retorno imediato
