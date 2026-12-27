@@ -124,8 +124,10 @@ def GerarFrase(prompt):
     frase = prompt.lower()
     for caractere in ["!", "?", ".", ",", ";", ":", "[", "]", "{", "}", "%", "$"]:
         frase = frase.replace(caractere, "")
+    
 
-
+    if frase.strip() == "/versao":
+        return "RuleAI BetterVoc 3.0 Beta"
     # Substituição de abreviações por palavras completas.
     frase = frase.replace("vc", "você")
     frase = frase.replace("nn", "não")
