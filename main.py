@@ -163,6 +163,18 @@ def GerarFraseComendo(tipo):
     elif tipo == "comer":
         return random.choice(frasesComer)
 
+def GerarFrasesAssistindoNome(nome):
+    frases = [
+        "Que legal! O que está achando de " + nome + "?",
+        "Interessante! Está gostando de " + nome + "?",
+        "Ah, " + nome + "! O que você está achando?",
+        "Que bacana! Está curtindo " + nome + "?",
+        "Que legal! Está gostando de " + nome + "?",
+    ]
+
+    return random.choice(frases)
+
+
 def GerarFora(tipo):
     forasTeAmo = [
         "Obrigado, mas te sugiro que saia um pouco de casa.",
@@ -397,6 +409,13 @@ def GerarFrase(prompt):
             gerado = gerado + " de aventura"
 
     if "assistir" in lista:
+        splitado = frase.split(" ")
+
+        for pos, palavra in enumerate(splitado):
+            if palavra == "assistir " and pos + 1 < len(splitado):
+                nome = splitado[pos + 1]
+                return GerarFrasesAssistindoNome(nome) + (" " + complemento if complemento else "")
+        
         noPrompt.append("assistir")
         gerado = gerado + GerarFraseAssistindo("assistir")
 
