@@ -186,6 +186,13 @@ def GerarFraseDeApoio():
     return random.choice(frases)
 
 def GerarFraseConta(conta, resultado):
+    resultado_fmt = f"{resultado:.2f}".rstrip("0").rstrip(".") if isinstance(resultado, float) else str(resultado)
+    frases = [
+        f"O resultado de {conta} é {resultado_fmt}.",
+        f"{conta} é igual a {resultado_fmt}.",
+        f"{conta} dá {resultado_fmt}.",
+    ]
+    return random.choice(frases)
     frases = [
         "O resultado de " + conta + " é " + resultado + ".",
         conta + "É igual a " + resultado + ".",
@@ -316,36 +323,33 @@ def GerarFrase(prompt):
     if "te amo" in frase or "gosto de você" in frase or "vamos nos casar" in frase or "quer namorar comigo" in frase:
         lista.append("amo")
     
-    if "quanto dá" in frase or "quanto é" in frase or "quanto é que dá" in frase:
-        splitado = frase.split(" ")
-        primeiroDigito = 0
-        ultimoDigito = 0
-        operador = "+"
-        for palavra in splitado:
-            if palavra.isdigit() and splitado == "":
-                primeiroDigito = int(palavra)
-            elif palavra.isdigit() and splitado != "":
-                ultimoDigito = int(palavra)
-            elif palavra in ["+", "-", "*", "/"]:
-                operador = palavra
-        
-        if primeiroDigito != 0 and ultimoDigito != 0:
-            resultado = 0
+    if any(gatilho in frase for gatilho in ("quanto dá", "quanto é", "quanto é que dá")):
+        texto_conta = frase.replace("x", "*").replace("÷", "/")
+        match = re.search(r"(-?\d+(?:[.,]\d+)?)\s*([+\-*/])\s*(-?\d+(?:[.,]\d+)?)", texto_conta)
+        if match:
+            n1 = float(match.group(1).replace(",", "."))
+            op = match.group(2)
+            n2 = float(match.group(3).replace(",", "."))
 
-            if operador == "+":
-                resultado = primeiroDigito + ultimoDigito
-            elif operador == "-":
-                resultado = primeiroDigito - ultimoDigito
-            elif operador == "*":
-                resultado = primeiroDigito * ultimoDigito
-            elif operador == "/":
-                resultado = primeiroDigito / ultimoDigito
-            
-            print(resultado)
+            if op == "+":
+                resultado = n1 + n2
+            elif op == "-":
+                resultado = n1 - n2
+            elif op == "*":
+                resultado = n1 * n2
+            elif op == "/":
+                if n2 == 0:
+                    return "Não dá para dividir por zero."
+                resultado = n1 / n2
 
-            frase = GerarFraseConta(primeiroDigito + operador + ultimoDigito, resultado)
+            if n1.is_integer() and n2.is_integer() and op != "/":
+                conta_str = f"{int(n1)}{op}{int(n2)}"
+                resultado = int(resultado)
+            else:
+                conta_str = f"{n1}{op}{n2}"
 
-            return frase
+            resposta_conta = GerarFraseConta(conta_str, resultado)
+            return resposta_conta + (" " + complemento if complemento else "")
         
 
     print(lista)
