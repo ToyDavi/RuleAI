@@ -129,7 +129,7 @@ def GerarFraseComendo(tipo):
         "Estava bom?",
         "Estava totoso?",
         "Estava gostosex?",
-        "Apreciou bastante?"
+        "Apreciou bastante?",
         "ESTAVA GOSTOSO CARA???????"
     ]
 
@@ -138,7 +138,7 @@ def GerarFraseComendo(tipo):
         "O que você está comendo agora?",
         "O que você está comendo nesse momento?",
         "O que você está saboreando?",
-        "Está gostando do que está comendo?"
+        "Está gostando do que está comendo?",
         "ESTÁ GOSTOZIN NENEM DO PAPAI???? KKKKKKK",
         "Está bom?",
         "Estou nem aí, mas espero que goste S2",
@@ -236,7 +236,7 @@ def GerarFrase(prompt):
     ]
 
     saudacoesRaiva = [
-        "vai logo", "você demora muito", "você é chato", "você não farma aura", "vai logo",
+        "vai logo", "você demora muito", "você é chato", "você não farma aura",
         "seu otário bobão", "você é feio", "você é burro", "você é lento", "que demora",
         "você é parecido com o davi pcd", "você é chata", "você demora", "você é lenta", "você é feia", "você é burra", "não é isso que eu falei", "você não tá entendendo", "você não está entendendo"
 
@@ -587,7 +587,7 @@ from flask_cors import CORS
 app = Flask(__name__)
 
 CORS(app, resources={
-    r"/gerar": {
+    r"/gerar*": {
         "origins": "*"
     }
 })
