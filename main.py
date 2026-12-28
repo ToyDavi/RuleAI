@@ -185,6 +185,16 @@ def GerarFraseDeApoio():
 
     return random.choice(frases)
 
+def GerarFraseConta(conta, resultado):
+    frases = [
+        "O resultado de " + conta + " é " + resultado + ".",
+        conta + "É igual a " + resultado + ".",
+        conta + " dá " + resultado + "."
+    ]
+
+    return random.choice(frases)
+
+
 def GerarFrase(prompt):
     frase = prompt.lower()
     for caractere in ["!", "?", ".", ",", ";", ":", "[", "]", "{", "}", "%", "$"]:
@@ -303,9 +313,40 @@ def GerarFrase(prompt):
     if "comer" in frase:
         lista.append("comer")
     
-    if "te amo" in frase or "gosto de você" in frase or "vamos nos casar" in frase or"quer namorar comigo?" in frase:
+    if "te amo" in frase or "gosto de você" in frase or "vamos nos casar" in frase or "quer namorar comigo" in frase:
         lista.append("amo")
+    
+    if "quanto dá" in frase or "quanto é" in frase or "quanto é que dá" in frase:
+        splitado = frase.split(" ")
+        primeiroDigito = 0
+        ultimoDigito = 0
+        operador = "+"
+        for palavra in splitado:
+            if palavra.isdigit() and splitado == "":
+                primeiroDigito = int(palavra)
+            elif palavra.isdigit() and splitado != "":
+                ultimoDigito = int(palavra)
+            elif palavra in ["+", "-", "*", "/"]:
+                operador = palavra
+        
+        if primeiroDigito != 0 and ultimoDigito != 0:
+            resultado = 0
 
+            if operador == "+":
+                resultado = primeiroDigito + ultimoDigito
+            elif operador == "-":
+                resultado = primeiroDigito - ultimoDigito
+            elif operador == "*":
+                resultado = primeiroDigito * ultimoDigito
+            elif operador == "/":
+                resultado = primeiroDigito / ultimoDigito
+            
+            print(resultado)
+
+            const frase = GerarFraseConta(primeiroDigito + operador + ultimoDigito, resultado)
+
+            return frase
+        
 
     print(lista)
 
