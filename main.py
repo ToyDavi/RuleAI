@@ -201,6 +201,15 @@ def GerarFraseConta(conta, resultado):
 
     return random.choice(frases)
 
+def GerarFraseRP():
+    frases = [
+        "Haha! Eu adoraria, mas por enquanto não sei fazer RP's. Me desculpe.",
+        "Desculpa, mas infelizmente eu não sei fazer RP's por enquanto, mano.",
+        "Foi mal cara, mas ainda não sei fazer RP's. Quem sabe no próximo modelo da " + NOME_DA_IA + "?"
+    ]
+
+    return random.choice(frases)
+
 
 def GerarFrase(prompt):
     frase = prompt.lower()
@@ -328,6 +337,9 @@ def GerarFrase(prompt):
     if "te amo" in frase or "gosto de você" in frase or "vamos nos casar" in frase or "quer namorar comigo" in frase:
         lista.append("amo")
     
+    if "vamos fazer um rp" in frase or "bora rp" in frase or "vamos rp" in frase or "quero rp" in frase or "bora fazer um rp" in frase or "bora fazer um roleplay" in frase or "bora roleplay" in frase:
+        lista.append("rp")
+
     if any(gatilho in frase for gatilho in ("quanto dá", "quanto é", "quanto é que dá", "quanto que é", "quanto daria", "quanto vai dar", "dá quanto")):
         texto_conta = frase.replace("x", "*").replace("÷", "/")
         match = re.search(r"(-?\d+(?:[.,]\d+)?)\s*([+\-*/])\s*(-?\d+(?:[.,]\d+)?)", texto_conta)
@@ -411,6 +423,10 @@ def GerarFrase(prompt):
     if "amo" in lista:
         noPrompt.append("amo")
         gerado = gerado + GerarFora("amo")
+    
+    if "rp" in lista:
+        noPrompt.append("rp")
+        gerado = gerado + GerarFraseRP()
     
     fraseComEmocao = ""
     jaTemEmocao = False
