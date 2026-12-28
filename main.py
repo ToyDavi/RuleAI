@@ -177,6 +177,13 @@ def GerarFora(tipo):
     if tipo == "amo":
         return random.choice(forasTeAmo)
 
+def GerarFraseDeApoio():
+    frases = [
+        "Puxa vida. Sinto muito em ouvir isso. Se você tiver qualquer pensamento e não se sentir seguro sobre, você pode ligar para o CVV. No Brasil, existe o CVV (Centro de Valorização de Vida). Você pode ligar para lá! É gratuito, seguro e anônimo. Eu não consigo manter uma conversa (por enquanto), então recomendo que você ligue para lá. Melhoras e obrigado por confiar em mim.",
+        "Sinto muito em ouvir isso. Se você estiver se sentindo mal, recomendo que ligue para o CVV (Centro de Valorização da Vida). É gratuito, seguro e anônimo. Eles podem te ajudar melhor do que eu. Melhoras e obrigado por confiar em mim.",
+    ]
+
+    return random.choice(frases)
 
 def GerarFrase(prompt):
     frase = prompt.lower()
@@ -194,6 +201,9 @@ def GerarFrase(prompt):
     frase = re.sub(r"\bss\b", "sim", frase)
     frase = re.sub(r"\bsla\b", "não sei", frase)
     frase = re.sub(r"\bnn sei\b", "não sei", frase)
+    frase = re.sub(r"\bcm\b", "como", frase)
+    frase = re.sub(r"\bto\b", "estou", frase)
+    frase = re.sub(r"\btô\b", "estou", frase)
 # Remove espaços duplicados e espaços nas extremidades
     frase = " ".join(frase.split())
 
@@ -235,6 +245,10 @@ def GerarFrase(prompt):
 
     ]
 
+    saudacoesDepressao = [
+        "quero me matar", "estou triste", "como me suicidar", "como se matar", "como cometer suicídio", "como cometer suicidio", "estou depressivo", "penso em me matar", "penso em me eliminar", "penso em me suicidar", "suicidar"
+    ]
+
     saudacoesRaiva = [
         "vai logo", "você demora muito", "você é chato", "você não farma aura",
         "seu otário bobão", "você é feio", "você é burro", "você é lento", "que demora",
@@ -243,6 +257,9 @@ def GerarFrase(prompt):
     ]
 
     conflito = False
+
+    if any(palavra in frase for palavra in saudacoesDepressao):
+        return GerarFraseDeApoio()
 
     if any(palavra in frase for palavra in saudacoes):
         lista.append("alegre")
