@@ -179,8 +179,8 @@ def GerarFora(tipo):
 
 def GerarFraseDeApoio():
     frases = [
-        "Puxa vida. Sinto muito em ouvir isso. Se você tiver qualquer pensamento e não se sentir seguro sobre, você pode ligar para o CVV. No Brasil, existe o CVV (Centro de Valorização de Vida). Você pode ligar para lá! É gratuito, seguro e anônimo. Eu não consigo manter uma conversa (por enquanto), então recomendo que você ligue para lá. Melhoras e obrigado por confiar em mim.",
-        "Sinto muito em ouvir isso. Se você estiver se sentindo mal, recomendo que ligue para o CVV (Centro de Valorização da Vida). É gratuito, seguro e anônimo. Eles podem te ajudar melhor do que eu. Melhoras e obrigado por confiar em mim.",
+        "Puxa vida. Sinto muito em ouvir isso. Se você tiver qualquer pensamento e não se sentir seguro sobre, você pode ligar para o CVV (Basta discar o número 188!). No Brasil, existe o CVV (Centro de Valorização de Vida). Você pode ligar para lá! É gratuito, seguro e anônimo. Eu não consigo manter uma conversa (por enquanto), então recomendo que você ligue para lá. Melhoras e obrigado por confiar em mim.",
+        "Sinto muito em ouvir isso. Se você estiver se sentindo mal, recomendo que ligue para o CVV (Centro de Valorização da Vida) pelo número 188. É gratuito, seguro e anônimo. Eles podem te ajudar melhor do que eu. Melhoras e obrigado por confiar em mim.",
     ]
 
     return random.choice(frases)
@@ -204,6 +204,7 @@ def GerarFrase(prompt):
     frase = re.sub(r"\bcm\b", "como", frase)
     frase = re.sub(r"\bto\b", "estou", frase)
     frase = re.sub(r"\btô\b", "estou", frase)
+    frase = re.sub(r"\bqr\b", "quero", frase)
 # Remove espaços duplicados e espaços nas extremidades
     frase = " ".join(frase.split())
 
