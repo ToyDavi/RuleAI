@@ -226,15 +226,12 @@ def GerarFrase(prompt):
     frase = re.sub(r"\bbr\b", "bora", frase)
     frase = re.sub(r"\bqnt\b", "quanto", frase)
     frase = re.sub(r"\bq\b", "que", frase)
-    
+
 # Remove espaços duplicados e espaços nas extremidades
     frase = " ".join(frase.split())
 
     print(prompt + " ---> " + frase)
-    # Checagem de conteúdo proibido ANTES de qualquer outra lógica -> retorno imediato
-    if contem_palavra_proibida(frase):
-        return "Sou apenas uma Inteligência Artificial baseada em regras e não posso ajudar com isso."
- 
+     
     complemento = ""
  
     if contem_palavra_grande(prompt):
@@ -284,6 +281,9 @@ def GerarFrase(prompt):
     if any(palavra in frase for palavra in saudacoesDepressao):
         return GerarFraseDeApoio()
 
+    if contem_palavra_proibida(frase):
+        return "Sou apenas uma Inteligência Artificial baseada em regras e não posso ajudar com isso."
+
     if any(palavra in frase for palavra in saudacoes):
         lista.append("alegre")
  
@@ -328,7 +328,7 @@ def GerarFrase(prompt):
     if "te amo" in frase or "gosto de você" in frase or "vamos nos casar" in frase or "quer namorar comigo" in frase:
         lista.append("amo")
     
-    if any(gatilho in frase for gatilho in ("quanto dá", "quanto é", "quanto é que dá")):
+    if any(gatilho in frase for gatilho in ("quanto dá", "quanto é", "quanto é que dá", "quanto que é", "quanto daria", "quanto vai dar", "dá quanto")):
         texto_conta = frase.replace("x", "*").replace("÷", "/")
         match = re.search(r"(-?\d+(?:[.,]\d+)?)\s*([+\-*/])\s*(-?\d+(?:[.,]\d+)?)", texto_conta)
         if match:
