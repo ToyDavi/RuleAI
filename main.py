@@ -222,6 +222,11 @@ def GerarFrase(prompt):
     frase = re.sub(r"\bto\b", "estou", frase)
     frase = re.sub(r"\btô\b", "estou", frase)
     frase = re.sub(r"\bqr\b", "quero", frase)
+    frase = re.sub(r"\bqro\b", "quero", frase)
+    frase = re.sub(r"\bbr\b", "bora", frase)
+    frase = re.sub(r"\bqnt\b", "quanto", frase)
+    frase = re.sub(r"\bq\b", "que", frase)
+    
 # Remove espaços duplicados e espaços nas extremidades
     frase = " ".join(frase.split())
 
