@@ -412,7 +412,7 @@ def GerarFrase(prompt):
         splitado = frase.split(" ")
 
         for pos, palavra in enumerate(splitado):
-            if palavra == "assistir " and pos + 1 < len(splitado):
+            if palavra == "assistir" and pos + 1 < len(splitado):
                 nome = splitado[pos + 1]
                 return GerarFrasesAssistindoNome(nome) + (" " + complemento if complemento else "")
         
