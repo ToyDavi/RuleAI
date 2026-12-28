@@ -343,7 +343,7 @@ def GerarFrase(prompt):
             
             print(resultado)
 
-            const frase = GerarFraseConta(primeiroDigito + operador + ultimoDigito, resultado)
+            frase = GerarFraseConta(primeiroDigito + operador + ultimoDigito, resultado)
 
             return frase
         
