@@ -229,13 +229,6 @@ def GerarFraseConta(conta, resultado):
         f"{conta} dá {resultado_fmt}.",
     ]
     return random.choice(frases)
-    frases = [
-        "O resultado de " + conta + " é " + resultado + ".",
-        conta + "É igual a " + resultado + ".",
-        conta + " dá " + resultado + "."
-    ]
-
-    return random.choice(frases)
 
 def GerarFraseRP():
     frases = [
@@ -328,6 +321,13 @@ def GerarFrase(prompt):
 
     if contem_palavra_proibida(frase):
         return "Sou apenas uma Inteligência Artificial baseada em regras e não posso ajudar com isso."
+
+    if "ladrão" in frase or "ladrao" in frase:
+        videos = [
+            "https://youtu.be/bFhuENNYTbQ?si=WHJoIw4krevJFnjL"
+        ]
+
+        return "Isto foi o que encontrei na internet: " + random.choice(videos)
 
     if any(palavra in frase for palavra in saudacoes):
         lista.append("alegre")
