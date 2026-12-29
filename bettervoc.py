@@ -324,6 +324,7 @@ def GerarFrase(prompt):
 
     if "ladrão" in frase or "ladrao" in frase:
         videos = [
+            "https://youtu.be/E0Qn1vbZCDQ?si=3EoFH09THtWCZBXN",
             "https://youtu.be/bFhuENNYTbQ?si=WHJoIw4krevJFnjL"
         ]
 
